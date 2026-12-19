@@ -53,12 +53,13 @@
   }
   async function present(item, next, manual = false) {
     const {el, sequence, title, detail, image, steps, caption} = item;
-    if (next === item.index && item.presented) return;
     const serial = ++item.serial;
+    if (next === item.index && item.presented) return;
     const [heading, description, src, alt] = sequence[next];
     if (image && src && image.getAttribute('src') !== src) {
       // The previous screenshot remains visible if a new asset cannot be loaded.
       if (!(await prefetch(src)) || serial !== item.serial) return;
+      if (!manual && (motionDisabled() || (visible.get(el)||0) < .10 || item.userStopped || item.hover || item.focus)) return;
       image.classList.remove('pm-image-next');
       image.src = src;
       image.alt = alt;

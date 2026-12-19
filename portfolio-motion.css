@@ -308,3 +308,32 @@ body.pm-paused .pm-practice-track::before{animation-play-state:paused!important}
  .pm-kind-planzo.pm-project-art .pm-preview-scene .pm-map-label .pm-icon{width:15px;height:15px}
  .pm-kind-planzo.pm-project-art .pm-preview-scene .pm-cloud-one,.pm-kind-planzo.pm-project-art .pm-preview-scene .pm-cloud-two{width:35%}
 }
+
+/* Give storytelling graphics enough room at tablet widths without shrinking the case copy. */
+.pm-project-art .pm-story-image{aspect-ratio:16/9;object-fit:contain;object-position:center}
+.pm-project-art .pm-cloud{aspect-ratio:auto;object-fit:contain;object-position:center}
+.pm-dispatch>span{margin-top:3px}
+@media(max-width:820px){
+ .case-home .project-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ .case-home .card-agent{display:flex;flex-direction:column;min-height:0}
+ .case-home .card-agent .pm-project-art{order:-1;min-height:0}
+ .case-home .project-art.pm-project-art,.case-home .card-agent .pm-project-art{height:auto;min-height:0;padding:20px;gap:14px}
+ .case-home .pm-preview-scene{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+ .case-home .pm-kind-amul.pm-project-art .pm-preview-scene{grid-template-columns:1fr}
+ .case-home .pm-kind-amul.pm-project-art .pm-amul-scene{height:220px;min-height:220px}
+ .case-home .project-copy>p,.case-home .decision p{max-width:none}
+ .case-home .section-head{display:block}
+ .case-home .section-head>p{max-width:none;margin-top:14px}
+}
+@media(max-width:760px){
+ .case-home .hero{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:24px;padding-block:35px 30px;min-height:0}
+ .case-home .hero-stage.portrait-stage{max-width:540px;width:100%;margin-inline:auto;height:clamp(310px,50vw,400px)}
+ .case-home .portrait-frame{inset:25px 45px}
+ .case-home .hero-description{max-width:none}
+ .case-home .hero .eyebrow{line-height:1.4}
+}
+@media(max-width:420px){
+ .case-home .portrait-frame{inset:25px 26px}
+ .case-home .project-art.pm-project-art,.case-home .card-agent .pm-project-art{padding:16px}
+ .case-home .pm-kind-agent.pm-project-art .pm-preview-scene,.case-home .pm-kind-planzo.pm-project-art .pm-preview-scene{grid-template-columns:minmax(0,1fr)}
+}
