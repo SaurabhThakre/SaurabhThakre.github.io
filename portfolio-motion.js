@@ -184,10 +184,18 @@
   },{threshold:[0,.1,.25,.5,.75,1]}) : null;
 
   // A small animated cursor patch on the static dot lattice, adapted from Planzo.
+  if (!document.querySelector('.pm-dot-page')) {
+    const pageDots = document.createElement('div');
+    pageDots.className = 'pm-dot-field pm-dot-page';
+    pageDots.setAttribute('aria-hidden', 'true');
+    pageDots.innerHTML = '<canvas></canvas>';
+    document.body.prepend(pageDots);
+  }
   function makeDotField(field) {
-    const canvas=field.querySelector('canvas'), surface=field.parentElement, ctx=canvas && canvas.getContext('2d');
+    const isPage = field.classList.contains('pm-dot-page');
+    const canvas=field.querySelector('canvas'), surface=isPage?window:field.parentElement, ctx=canvas && canvas.getContext('2d');
     if(!ctx || !surface) return {stop(){}};
-    const step=18,half=step*8,size=half*2,scale=Math.min(1.6,window.devicePixelRatio||1);
+    const step=isPage?16:18,half=step*9,size=half*2,scale=Math.min(1.6,window.devicePixelRatio||1);
     canvas.width=canvas.height=Math.round(size*scale);
     canvas.style.width=canvas.style.height=size+'px';
     ctx.scale(canvas.width/size,canvas.height/size);
@@ -213,15 +221,15 @@
         const t=Math.min(1,r/(half-10)),weight=power*(1-t*t*(3-2*t));
         const shift=weight*(.24+.18*velocity)*Math.sin(t*Math.PI*1.55);
         const intensity=weight*(.7+.3*velocity),fade=Math.min(1,(half-r)/17);
-        ctx.fillStyle=light?'rgba(224,239,255,'+(fade*(.15+.66*intensity))+')':'rgba(50,89,220,'+(fade*(.09+.53*intensity))+')';
-        ctx.beginPath();ctx.arc(i+dx*shift,j+dy*shift,.8+1.7*intensity,0,2*Math.PI);ctx.fill();
+        ctx.fillStyle=light?'rgba(224,239,255,'+(fade*(.15+.66*intensity))+')':'rgba(52,85,255,'+(fade*(.12+.55*intensity))+')';
+        ctx.beginPath();ctx.arc(i+dx*shift,j+dy*shift,.95+1.65*intensity,0,2*Math.PI);ctx.fill();
       }
       field.classList.add('pm-dot-active');
       if(!inside || velocity>.001 || power<.997) frame=requestAnimationFrame(draw);
     }
     function move(event) {
       if (event.pointerType==='touch' || motionDisabled() || !pointer.matches) {stop();return;}
-      const rect=field.getBoundingClientRect();
+      const rect=isPage?{left:0,top:0,width:window.innerWidth,height:window.innerHeight}:field.getBoundingClientRect();
       tx=event.clientX-rect.left;ty=event.clientY-rect.top;
       if (tx<0||tx>rect.width||ty<0||ty>rect.height){leave();return;}
       if(!power){x=tx;y=ty;}
@@ -233,7 +241,7 @@
     surface.addEventListener('pointerleave',leave,{passive:true});
     window.addEventListener('blur',stop);
     window.addEventListener('resize',stop,{passive:true});
-    window.addEventListener('scroll',leave,{passive:true});
+    if(!isPage) window.addEventListener('scroll',leave,{passive:true});
     return {stop};
   }
   const dotFields=Array.from(document.querySelectorAll('.pm-dot-field')).map(makeDotField);
