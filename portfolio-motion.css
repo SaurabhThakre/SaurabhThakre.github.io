@@ -337,3 +337,306 @@ body.pm-paused .pm-practice-track::before{animation-play-state:paused!important}
  .case-home .project-art.pm-project-art,.case-home .card-agent .pm-project-art{padding:16px}
  .case-home .pm-kind-agent.pm-project-art .pm-preview-scene,.case-home .pm-kind-planzo.pm-project-art .pm-preview-scene{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* === 2026-12-19 Bug Fixes & Amul Supply-Chain Visual Upgrade === */
+
+/* 1. Keep Planzo's 5th preview progress dot consistent everywhere */
+.pm-preview-progress i:nth-child(n) { transition: width .3s var(--pm-ease), opacity .3s; }
+[data-pm-step="4"] .pm-preview-progress i:nth-child(5) { opacity: 1 !important; width: 20px !important; }
+
+/* 2. Sync Planzo homepage card body (.card-planzo) with Cobalt Sky & Lime theme */
+.case-home .card-planzo {
+  --accent: #3455ff;
+  background: linear-gradient(180deg, #f3f7ff 0%, #eaf1ff 100%);
+  color: #141f42;
+  border: 1px solid #cddcff;
+}
+.case-home .card-planzo .category {
+  border-color: rgba(52, 85, 255, 0.3);
+  background: rgba(52, 85, 255, 0.08);
+  color: #2041e8;
+}
+.case-home .card-planzo .project-number { color: #2041e8; }
+.case-home .card-planzo .project-copy > p,
+.case-home .card-planzo .decision p { color: #374151; }
+.case-home .card-planzo .decision { border-color: rgba(52, 85, 255, 0.2); }
+.case-home .card-planzo .decision > span { color: #2041e8; }
+.case-home .card-planzo .card-link,
+.case-home .card-planzo .artifact-link:hover { color: #2041e8; }
+.case-home .card-planzo .project-disclosure { color: #526077; }
+
+/* 3. Speed up hero bio entrance so copy is readable immediately on paint */
+.intro-running .hero-description {
+  animation-duration: 0.42s !important;
+  animation-delay: 0.06s !important;
+}
+
+/* 4. Give footer room so the fixed Pause motion pill never overlaps footer text */
+footer.wrap {
+  padding-bottom: 84px !important;
+}
+@media (max-width: 600px) {
+  footer.wrap {
+    padding-bottom: 78px !important;
+  }
+}
+
+/* 5. Keep orbit icons clear of portrait forearm/shoulders on tablet & mobile */
+@media (max-width: 900px) {
+  .pm-portrait-orbit .pm-orbit-3 {
+    left: 2% !important;
+    bottom: 8% !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+  .pm-portrait-orbit .pm-orbit-3 .pm-icon {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  .pm-portrait-orbit .pm-orbit-4 {
+    right: 2.5% !important;
+    bottom: 6% !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+@media (max-width: 600px) {
+  .pm-portrait-orbit .pm-orbit-1 { left: 2.5% !important; top: 8% !important; width: 38px !important; height: 38px !important; }
+  .pm-portrait-orbit .pm-orbit-2 { right: 2.5% !important; top: 14% !important; width: 38px !important; height: 38px !important; }
+  .pm-portrait-orbit .pm-orbit-3 { left: 2% !important; bottom: 5% !important; width: 36px !important; height: 36px !important; }
+  .pm-portrait-orbit .pm-orbit-4 { right: 2% !important; bottom: 5% !important; width: 36px !important; height: 36px !important; }
+  .pm-portrait-orbit .pm-orbit-icon .pm-icon { width: 18px !important; height: 18px !important; }
+}
+
+/* 6. Breathing room for Planzo globe floating labels */
+.pm-showcase-grid > .pm-globe-scene {
+  padding: 12px;
+}
+.pm-map-label-first { left: 5% !important; bottom: 11% !important; }
+.pm-map-label-second { right: 5% !important; top: 14% !important; }
+@media (max-width: 760px) {
+  .pm-map-label-second { top: 11% !important; right: 4% !important; }
+  .pm-map-label-first { bottom: 8% !important; left: 4% !important; }
+}
+
+/* 7. Upgraded Amul Supply-Chain Cockpit Visual (Zero overlap on Dispatch routes!) */
+.pm-kind-amul.pm-project-art .pm-amul-scene,
+.case-home .pm-kind-amul.pm-project-art .pm-amul-scene {
+  height: auto !important;
+  min-height: 0 !important;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 9px;
+  padding: 2px 0;
+}
+.pm-amul-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.pm-amul-card-head span {
+  font-size: 11px;
+  font-weight: 750;
+  color: #6d3b20;
+  letter-spacing: -0.01em;
+}
+.pm-amul-chip {
+  font-size: 9.5px !important;
+  font-weight: 750 !important;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ffebd2;
+  color: #9e471b !important;
+  border: 1px solid #f0cba0;
+  white-space: nowrap;
+}
+.pm-amul-chip.red {
+  background: #ffe3e5;
+  color: #a6252e !important;
+  border-color: #f3b8bc;
+}
+.pm-amul-chip.green {
+  background: #e1f6e8;
+  color: #1f683c !important;
+  border-color: #b4e4c4;
+}
+
+.pm-kind-amul.pm-project-art .pm-amul-chart,
+.pm-kind-amul.pm-project-art .pm-amul-stock {
+  padding: 10px 11px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fff6e6 100%);
+  border: 1px solid #ecc99e;
+  box-shadow: 0 6px 14px -10px rgba(133, 74, 24, 0.3);
+}
+.pm-kind-amul.pm-project-art .pm-amul-chart svg {
+  width: 100%;
+  height: 54px;
+  max-height: none;
+  margin-top: 0;
+  display: block;
+}
+.pm-kind-amul.pm-project-art .pm-chart-path {
+  stroke: #c93840;
+  stroke-width: 2.8;
+  stroke-dasharray: none !important;
+  stroke-dashoffset: 0 !important;
+  animation: none !important;
+}
+.pm-amul-chart .pm-chart-area {
+  opacity: 0.9;
+}
+.pm-amul-chart .pm-chart-peak-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pm-peak-pulse 2.8s ease-out infinite;
+  animation-play-state: paused;
+}
+.pm-running .pm-amul-chart .pm-chart-peak-ring {
+  animation-play-state: running;
+}
+@keyframes pm-peak-pulse {
+  0% { transform: scale(0.8); opacity: 0.85; }
+  80% { transform: scale(2.1); opacity: 0; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+.pm-amul-weeks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #9e7450;
+  margin-top: 3px;
+  padding: 0 2px;
+}
+
+.pm-kind-amul.pm-project-art .pm-stock-blocks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 4px;
+}
+.pm-kind-amul.pm-project-art .pm-stock-blocks i {
+  position: relative;
+  height: 22px;
+  aspect-ratio: auto;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #f3c481 0%, #dfa04e 100%);
+  border: 1px solid #b97a2f;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.52);
+}
+.pm-kind-amul.pm-project-art .pm-stock-blocks i:nth-child(n+5) {
+  background: linear-gradient(180deg, #ffe2b8 0%, #f5c685 100%);
+  border-color: #ce9654;
+}
+.pm-kind-amul.pm-project-art .pm-stock-blocks i:nth-child(8) {
+  background: repeating-linear-gradient(45deg, #fff3df, #fff3df 3px, #f7d9ab 3px, #f7d9ab 6px);
+  border-style: dashed;
+  border-color: #c98f49;
+}
+
+/* Dispatch Routes — Dedicated label row ABOVE road stage so truck NEVER overlaps text! */
+.pm-kind-amul.pm-project-art .pm-dispatch {
+  grid-column: span 2;
+  display: flex !important;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 11px 8px !important;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fff6e6 100%);
+  border: 1px solid #ecc99e;
+  box-shadow: 0 6px 14px -10px rgba(133, 74, 24, 0.3);
+  overflow: hidden;
+}
+.pm-kind-amul.pm-project-art .pm-dispatch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pm-kind-amul.pm-project-art .pm-dispatch-head > span:first-child {
+  font-size: 11px;
+  font-weight: 750;
+  color: #6d3b20;
+  margin: 0;
+}
+.pm-kind-amul.pm-project-art .pm-dispatch-stage {
+  position: relative;
+  width: 100%;
+  height: 66px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #fffaf0 0%, #f8ebd3 100%);
+  border: 1px solid #f0dec1;
+}
+.pm-kind-amul.pm-project-art .pm-dispatch-stage svg {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  display: block;
+}
+.pm-kind-amul.pm-project-art .pm-road {
+  stroke: #cfa277;
+  stroke-width: 11;
+}
+.pm-kind-amul.pm-project-art .pm-road-dash {
+  stroke: #fff9ef;
+  stroke-width: 2;
+}
+.pm-kind-amul.pm-project-art .pm-moving-truck {
+  animation: pm-drive-clean 6.2s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.pm-running .pm-kind-amul.pm-project-art .pm-moving-truck {
+  animation-play-state: running;
+}
+@keyframes pm-drive-clean {
+  0%, 10% { transform: translateX(0); }
+  58%, 76% { transform: translateX(104px); }
+  100% { transform: translateX(0); }
+}
+
+.pm-kind-amul.pm-project-art .pm-amul-target {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: #fff9ee;
+  border: 1px solid #e9c49a;
+  font-size: 11px;
+  color: #8f2d34;
+}
+.pm-amul-target-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.pm-amul-target-bar {
+  flex: 1;
+  max-width: 130px;
+  height: 7px;
+  border-radius: 999px;
+  background: #f3dcc0;
+  overflow: hidden;
+}
+.pm-amul-target-bar i {
+  display: block;
+  width: 91%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #f2b45d 0%, #c9333c 100%);
+  transform-origin: left;
+  animation: pm-capacity 5.4s ease-in-out infinite;
+  animation-play-state: paused;
+}
+.pm-running .pm-amul-target-bar i { animation-play-state: running; }
+body.pm-paused .pm-amul-chart .pm-chart-peak-ring,
+body.pm-paused .pm-amul-target-bar i { animation-play-state: paused !important; }
