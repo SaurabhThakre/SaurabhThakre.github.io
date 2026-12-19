@@ -307,13 +307,13 @@
     }
   }
   </script>
-</head>
+<link rel="stylesheet" href="portfolio-motion.css?v=20261219-motion"></head>
 <body class="case-planzo">
   <a class="skip" href="#main">Skip to content</a>
   <div class="nav-shell">
     <header class="topbar">
       <a class="identity" href="index.html">
-        <span class="monogram" aria-hidden="true">st<span>.</span></span>
+        <span class="monogram pm-monogram" aria-hidden="true"><svg viewBox="0 0 38 36" focusable="false" aria-hidden="true"><path class="pm-signature-stroke" pathLength="1" d="M17 12c-1.3-2.2-9-2.7-9 1.7 0 4.8 10 1.7 10 7.1 0 4.7-8.2 5.5-12 2.6M24 7v13c0 3.6 1.6 5.3 6 3.9M20 12h10"/><circle class="pm-signature-dot" cx="33" cy="24" r="2.1"/></svg></span>
         <span>Saurabh Thakre<small>Product portfolio</small></span>
       </a>
       <nav class="nav" aria-label="Main navigation">
@@ -345,7 +345,19 @@
       </div>
     </div>
 
-    <section class="carousel carousel-planzo" aria-roledescription="carousel" aria-label="Planzo project gallery" data-carousel data-reveal>
+    <section class="pm-showcase pm-story pm-kind-planzo" data-pm-story="planzo" data-pm-step="0" aria-labelledby="pm-showcase-title">
+ <div class="pm-showcase-heading"><div><h2 id="pm-showcase-title">How a shared trip comes together</h2><p>Public sample views · illustrative route, not actual traveller data.</p></div><button class="pm-preview-toggle" type="button" data-pm-play hidden aria-pressed="false">Ⅱ Pause preview</button></div>
+ <div class="pm-showcase-grid"><div class="pm-graphic pm-globe-scene" aria-hidden="true">
+ <div class="pm-globe-halo"></div>
+ <div class="pm-globe"><canvas data-pm-globe width="240" height="240"></canvas></div>
+ <img class="pm-cloud pm-cloud-one" src="assets/motion-cloud-1.png" alt="" loading="lazy" decoding="async">
+ <img class="pm-cloud pm-cloud-two" src="assets/motion-cloud-2.png" alt="" loading="lazy" decoding="async">
+ <svg class="pm-globe-route" viewBox="0 0 320 250" preserveAspectRatio="xMidYMid meet" focusable="false"><path class="pm-route-back" d="M48 168Q99 36 177 69T269 160" fill="none"/><path class="pm-flow-dash" d="M48 168Q99 36 177 69T269 160" fill="none"/><circle class="pm-map-pin pin-first" cx="48" cy="168" r="9"/><circle class="pm-map-pin pin-second" cx="177" cy="69" r="9"/><circle class="pm-map-pin pin-third" cx="269" cy="160" r="9"/></svg>
+ <div class="pm-map-label pm-map-label-first"><svg viewBox="0 0 24 24" class="pm-icon" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>Private input</span></div><div class="pm-map-label pm-map-label-second"><svg viewBox="0 0 24 24" class="pm-icon" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Go together</span></div>
+ </div><div class="pm-showcase-panel"><div class="pm-screen"><div class="pm-screen-bar" aria-hidden="true"><i></i><i></i><i></i></div><img class="pm-story-image" src="assets/planzo-decisions.jpg?v=20261219" alt="Public illustration of private preferences and agreement" loading="lazy" decoding="async" width="1280" height="720"></div><div class="pm-stage-caption" aria-live="off"><strong class="pm-story-title">Private preferences</strong><span class="pm-story-detail">Each traveller reviews dates, preferences and private constraints.</span></div></div></div>
+ <div class="pm-steps" role="group" aria-label="Explore workflow stages" hidden><button type="button" data-pm-select="0" aria-pressed="true">Private preferences</button><button type="button" data-pm-select="1" aria-pressed="false">Shared itinerary</button><button type="button" data-pm-select="2" aria-pressed="false">Bookings</button><button type="button" data-pm-select="3" aria-pressed="false">Expenses</button></div>
+ </section>
+<section class="carousel carousel-planzo" aria-roledescription="carousel" aria-label="Planzo project gallery" data-carousel data-reveal>
       <div class="gallery-heading">
         <span class="eyebrow">INSIDE THE PROTOTYPE</span>
         <span class="gallery-hint">2 videos · 7 screens · swipe to explore</span>
@@ -497,5 +509,5 @@
     <span>Product thinking, made tangible.</span>
   </footer>
   <script src="app.js" defer></script>
-</body>
+<script src="portfolio-motion.js?v=20261219-motion" defer></script><button type="button" class="pm-global-toggle" data-pm-global hidden aria-pressed="false"><span class="pm-toggle-symbol" aria-hidden="true">Ⅱ</span><span class="pm-toggle-label">Pause motion</span></button></body>
 </html>
