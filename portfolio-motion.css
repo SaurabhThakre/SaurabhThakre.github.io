@@ -640,3 +640,36 @@ footer.wrap {
 .pm-running .pm-amul-target-bar i { animation-play-state: running; }
 body.pm-paused .pm-amul-chart .pm-chart-peak-ring,
 body.pm-paused .pm-amul-target-bar i { animation-play-state: paused !important; }
+
+
+/* 8. Full-page interactive dotted lattice backdrop (.pm-dot-page) matching Planzo */
+.pm-dot-page {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  border-radius: 0 !important;
+  background-image: radial-gradient(circle, rgba(52, 85, 255, 0.2) 1.25px, transparent 1.55px) !important;
+  background-size: 16px 16px !important;
+  mask-image: radial-gradient(ellipse 98% 92% at 50% 42%, #000 56%, rgba(0, 0, 0, 0.52) 88%, transparent 100%) !important;
+  -webkit-mask-image: radial-gradient(ellipse 98% 92% at 50% 42%, #000 56%, rgba(0, 0, 0, 0.52) 88%, transparent 100%) !important;
+  animation: pm-dot-drift 30s linear infinite;
+}
+.pm-dot-page::after {
+  background: radial-gradient(ellipse at 78% 12%, rgba(169, 210, 255, 0.16), transparent 45%),
+              radial-gradient(ellipse at 12% 84%, rgba(212, 245, 104, 0.1), transparent 42%) !important;
+}
+/* Avoid double-lattice moire inside Hero & Planzo body pseudo-element */
+.hero > .pm-dot-field { display: none !important; }
+body.case-planzo::before { display: none !important; }
+
+@keyframes pm-dot-drift {
+  from { background-position: 0 0; }
+  to { background-position: 32px 32px; }
+}
+body.pm-paused .pm-dot-page {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm-dot-page { animation: none !important; }
+}
