@@ -201,7 +201,12 @@
     ctx.scale(canvas.width/size,canvas.height/size);
     const light=field.classList.contains('pm-dot-light');
     let x=0,y=0,tx=0,ty=0,power=0,inside=false,frame=0,last=0;
-    function stop() {cancelAnimationFrame(frame);frame=0;last=0;power=0;inside=false;field.classList.remove('pm-dot-active');ctx.clearRect(0,0,size,size);}
+    function stop() {
+      cancelAnimationFrame(frame);frame=0;last=0;power=0;inside=false;
+      field.classList.remove('pm-dot-active');
+      if(isPage){field.style.removeProperty('--pm-mx');field.style.removeProperty('--pm-my');}
+      ctx.clearRect(0,0,size,size);
+    }
     function draw(now) {
       frame=0;
       if(motionDisabled() || !pointer.matches) {stop();return;}
@@ -213,6 +218,11 @@
       if (!inside && power<.006){stop();return;}
       const left=Math.round(x/step)*step-half, top=Math.round(y/step)*step-half;
       canvas.style.transform='translate('+left+'px,'+top+'px)';
+      if(isPage){
+        field.style.setProperty('--pm-mx',x.toFixed(1)+'px');
+        field.style.setProperty('--pm-my',y.toFixed(1)+'px');
+        field.style.setProperty('--pm-mr',(half*Math.max(0.25,power)).toFixed(1)+'px');
+      }
       ctx.clearRect(0,0,size,size);
       const velocity=Math.min(1,Math.hypot(tx-x,ty-y)/60);
       for(let j=step/2;j<size;j+=step) for(let i=step/2;i<size;i+=step) {
@@ -220,9 +230,14 @@
         if(r>=half) continue;
         const t=Math.min(1,r/(half-10)),weight=power*(1-t*t*(3-2*t));
         const shift=weight*(.24+.18*velocity)*Math.sin(t*Math.PI*1.55);
-        const intensity=weight*(.7+.3*velocity),fade=Math.min(1,(half-r)/17);
-        ctx.fillStyle=light?'rgba(224,239,255,'+(fade*(.15+.66*intensity))+')':'rgba(52,85,255,'+(fade*(.12+.55*intensity))+')';
-        ctx.beginPath();ctx.arc(i+dx*shift,j+dy*shift,.95+1.65*intensity,0,2*Math.PI);ctx.fill();
+        const intensity=weight*(.7+.3*velocity),fade=Math.min(1,(half-r)/22);
+        if(isPage){
+          ctx.fillStyle='rgba(52,85,255,'+(fade*(.20+.52*intensity))+')';
+          ctx.beginPath();ctx.arc(i+dx*shift,j+dy*shift,1.25+1.4*intensity,0,2*Math.PI);ctx.fill();
+        } else {
+          ctx.fillStyle=light?'rgba(224,239,255,'+(fade*(.15+.66*intensity))+')':'rgba(52,85,255,'+(fade*(.12+.55*intensity))+')';
+          ctx.beginPath();ctx.arc(i+dx*shift,j+dy*shift,.95+1.65*intensity,0,2*Math.PI);ctx.fill();
+        }
       }
       field.classList.add('pm-dot-active');
       if(!inside || velocity>.001 || power<.997) frame=requestAnimationFrame(draw);
